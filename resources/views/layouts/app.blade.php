@@ -28,7 +28,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="bg-white font-sans text-ink antialiased" data-page="@yield('page', 'home')">
   <a href="#katalog" class="skip-link">Lewati ke katalog</a>
@@ -47,7 +47,7 @@
   <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-  <script src="{{ asset('js/data.js') }}"></script>
-  <script src="{{ asset('js/app.js') }}"></script>
+  <script src="/js/data.js"></script>
+  <script src="/js/app.js"></script>
 </body>
 </html>

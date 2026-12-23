@@ -31,7 +31,7 @@
         <div class="about-grain" aria-hidden="true"></div>
         <div class="relative flex items-start justify-between gap-4 sm:gap-6">
           <p class="eyebrow text-[10px] text-white/70 sm:text-[11px]">Tentang Ruang Seduh</p>
-          <a href="{{ route('market') }}" class="btn-circle-white h-9 w-9 shrink-0 sm:h-[44px] sm:w-[44px]" aria-label="Kunjungi toko Ruang Seduh">
+          <a href="{{ route('market', [], false) }}" class="btn-circle-white h-9 w-9 shrink-0 sm:h-[44px] sm:w-[44px]" aria-label="Kunjungi toko Ruang Seduh">
             <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
           </a>
         </div>

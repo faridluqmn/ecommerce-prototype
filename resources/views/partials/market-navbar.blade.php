@@ -1,7 +1,7 @@
 {{-- Navbar halaman /toko — gaya marketplace bersih --}}
 <header id="navbar" class="market-header sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-md">
   <div class="mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-3 sm:gap-5 sm:px-6 lg:px-10">
-    <a href="{{ route('home') }}" class="shrink-0 text-sm font-extrabold tracking-[0.22em] text-ink sm:text-base" aria-label="Ruang Seduh — kembali ke beranda">RUANG SEDUH</a>
+    <a href="{{ route('home', [], false) }}" class="shrink-0 text-sm font-extrabold tracking-[0.22em] text-ink sm:text-base" aria-label="Ruang Seduh — kembali ke beranda">RUANG SEDUH</a>
 
     <label class="market-search hidden flex-1 md:flex">
       <span class="sr-only">Cari alat seduh, grinder, atau biji kopi</span>
@@ -10,8 +10,8 @@
     </label>
 
     <nav class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2" aria-label="Navigasi toko">
-      <a href="{{ route('home') }}" class="market-nav-link hidden lg:inline-flex">Beranda</a>
-      <a href="{{ route('market') }}" class="market-nav-link is-active hidden sm:inline-flex">Toko</a>
+      <a href="{{ route('home', [], false) }}" class="market-nav-link hidden lg:inline-flex">Beranda</a>
+      <a href="{{ route('market', [], false) }}" class="market-nav-link is-active hidden sm:inline-flex">Toko</a>
       <div class="relative">
         <button type="button" data-action="profile-menu" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-ink transition hover:border-ink" aria-haspopup="menu" aria-expanded="false" aria-label="Menu akun" title="Akun">
           <i data-lucide="user" class="h-4 w-4"></i>

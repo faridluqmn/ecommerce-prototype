@@ -11,8 +11,8 @@
         <li class="rounded-full border border-white/25 px-2.5 py-1 sm:px-3 sm:py-1.5">Garansi Pecah</li>
       </ul>
       <div class="mt-6 flex items-center gap-2 sm:mt-8">
-        <a href="{{ route('market') }}" class="btn-pill-white h-10 px-5 text-[11px] sm:h-[44px] sm:px-[22px] sm:text-xs">BELANJA SEKARANG</a>
-        <a href="{{ route('market') }}" class="btn-circle-white h-10 w-10 sm:h-[44px] sm:w-[44px]" aria-label="Belanja sekarang">
+        <a href="{{ route('market', [], false) }}" class="btn-pill-white h-10 px-5 text-[11px] sm:h-[44px] sm:px-[22px] sm:text-xs">BELANJA SEKARANG</a>
+        <a href="{{ route('market', [], false) }}" class="btn-circle-white h-10 w-10 sm:h-[44px] sm:w-[44px]" aria-label="Belanja sekarang">
           <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
         </a>
       </div>

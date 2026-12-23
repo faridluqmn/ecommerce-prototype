@@ -13,10 +13,10 @@
       <div>
         <p class="footer-label">Ruang Seduh</p>
         <ul class="mt-3 space-y-2 text-xs text-white sm:mt-5 sm:space-y-3 sm:text-sm">
-          <li><a href="{{ route('home') }}#beranda" class="footer-link">Beranda</a></li>
-          <li><a href="{{ route('home') }}#filosofi" class="footer-link">Filosofi Seduh</a></li>
-          <li><a href="{{ route('market') }}" class="footer-link">Toko / Katalog Lengkap</a></li>
-          <li><a href="{{ route('home') }}#unggulan" class="footer-link">Produk Unggulan</a></li>
+          <li><a href="{{ route('home', [], false) }}#beranda" class="footer-link">Beranda</a></li>
+          <li><a href="{{ route('home', [], false) }}#filosofi" class="footer-link">Filosofi Seduh</a></li>
+          <li><a href="{{ route('market', [], false) }}" class="footer-link">Toko / Katalog Lengkap</a></li>
+          <li><a href="{{ route('home', [], false) }}#unggulan" class="footer-link">Produk Unggulan</a></li>
         </ul>
       </div>
       <div>

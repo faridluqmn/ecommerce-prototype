@@ -16,8 +16,8 @@
           dikurasi untuk dapur kecil dan pagi yang tenang.
         </p>
         <div class="reveal reveal-delay-3 mt-5 flex items-center gap-2 sm:mt-8">
-          <a href="{{ route('market') }}" class="btn-pill-white h-10 px-5 text-[11px] sm:h-[44px] sm:px-[22px] sm:text-xs">LIHAT KOLEKSI</a>
-          <a href="{{ route('market') }}" class="btn-circle-white h-10 w-10 sm:h-[44px] sm:w-[44px]" aria-label="Lihat koleksi di toko">
+          <a href="{{ route('market', [], false) }}" class="btn-pill-white h-10 px-5 text-[11px] sm:h-[44px] sm:px-[22px] sm:text-xs">LIHAT KOLEKSI</a>
+          <a href="{{ route('market', [], false) }}" class="btn-circle-white h-10 w-10 sm:h-[44px] sm:w-[44px]" aria-label="Lihat koleksi di toko">
             <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
           </a>
         </div>

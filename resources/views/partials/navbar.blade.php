@@ -5,7 +5,7 @@
     <button type="button" data-action="home" class="nav-brand" aria-label="Ruang Seduh — kembali ke beranda">RUANG SEDUH</button>
 
     <nav class="nav-pill" aria-label="Navigasi utama">
-      <a href="{{ route('market') }}#katalog" class="nav-icon-btn" aria-label="Cari produk di toko" title="Cari & Toko">
+      <a href="{{ route('market', [], false) }}#katalog" class="nav-icon-btn" aria-label="Cari produk di toko" title="Cari & Toko">
         <i data-lucide="search" class="h-4 w-4"></i>
       </a>
       <div class="relative">

@@ -8,10 +8,10 @@
         <p class="mt-2.5 max-w-xl text-xs leading-relaxed text-muted sm:mt-4 sm:text-base">Jelajahi seluruh koleksi alat seduh manual, grinder, aksesori, dan biji kopi Nusantara pilihan lengkap dengan pencarian cepat, filter kategori, dan pengurutan harga.</p>
       </div>
       <div class="flex shrink-0 items-center gap-2">
-        <a href="{{ route('market') }}" class="btn-dark h-10 px-5 text-xs sm:h-[44px] sm:px-[22px] sm:text-[13px]">
+        <a href="{{ route('market', [], false) }}" class="btn-dark h-10 px-5 text-xs sm:h-[44px] sm:px-[22px] sm:text-[13px]">
           Kunjungi Toko <span id="home-total-badge" class="font-mono text-[10px] opacity-70 sm:text-[11px]"></span>
         </a>
-        <a href="{{ route('market') }}" class="btn-circle-dark h-10 w-10 sm:h-[44px] sm:w-[44px]" aria-label="Kunjungi toko Ruang Seduh">
+        <a href="{{ route('market', [], false) }}" class="btn-circle-dark h-10 w-10 sm:h-[44px] sm:w-[44px]" aria-label="Kunjungi toko Ruang Seduh">
           <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
         </a>
       </div>
