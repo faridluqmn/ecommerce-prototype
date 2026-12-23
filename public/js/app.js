@@ -802,6 +802,8 @@
     $('#cart-total-qty').textContent = `${count} item`;
     $('#cart-total').textContent = rupiah(cartSubtotal());
     $('#cart-checkout-btn').disabled = count === 0;
+    const clearBtn = $('#cart-clear-btn');
+    if (clearBtn) clearBtn.classList.toggle('hidden', count === 0);
 
     const lines = cartLines();
     const root = $('#cart-items');
@@ -872,10 +874,7 @@
 
     const specs = Object.entries(p.specs);
     body.innerHTML = `
-      <div class="modal-sticky-bar">
-        <button type="button" data-action="close-layer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink" aria-label="Kembali">
-          <i data-lucide="arrow-left" class="h-4 w-4"></i> Kembali
-        </button>
+      <div class="modal-sticky-bar justify-end">
         <button type="button" data-action="close-layer" class="icon-btn h-9 w-9" aria-label="Tutup detail"><i data-lucide="x" class="h-4 w-4"></i></button>
       </div>
       <button type="button" data-action="close-layer" class="icon-btn absolute right-3 top-3 z-10 hidden shadow-sm md:inline-flex" aria-label="Tutup detail"><i data-lucide="x" class="h-4 w-4"></i></button>
@@ -1896,6 +1895,19 @@
       case 'cart-inc': changeCartQty(id, 1); break;
       case 'cart-dec': changeCartQty(id, -1); break;
       case 'cart-remove': removeFromCart(id); break;
+      case 'cart-clear':
+        confirmDialog({
+          title: 'Kosongkan keranjang?',
+          message: 'Semua produk di dalam keranjang akan dihapus.',
+          okLabel: 'Ya, Hapus Semua'
+        }).then((ok) => {
+          if (!ok) return;
+          state.cart = [];
+          saveCart();
+          refreshCartUI(false);
+          toast('Keranjang berhasil dikosongkan.', 'info');
+        });
+        break;
       case 'modal-inc': {
         const p = findProduct(state.modal.productId);
         if (!p) break;

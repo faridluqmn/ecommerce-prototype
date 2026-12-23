@@ -15,7 +15,10 @@
         <p class="eyebrow text-muted">Keranjang</p>
         <h2 id="cart-title" class="mt-1 text-lg font-semibold">Belanjaanmu <span id="cart-count-label" class="text-muted"></span></h2>
       </div>
-      <button type="button" data-action="close-layer" class="icon-btn" aria-label="Tutup keranjang"><i data-lucide="x" class="h-4 w-4"></i></button>
+      <div class="flex items-center gap-2">
+        <button type="button" id="cart-clear-btn" data-action="cart-clear" class="hidden rounded-full border border-line px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#A23B2A] transition hover:border-[#A23B2A] hover:bg-[#FBF1EE]" aria-label="Hapus seluruh produk di keranjang">Hapus Semua</button>
+        <button type="button" data-action="close-layer" class="icon-btn" aria-label="Tutup keranjang"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
     </div>
     <div id="cart-items" class="flex-1 overflow-y-auto px-5 sm:px-6"></div>
     <div class="border-t border-line bg-surface px-5 py-5 sm:px-6">

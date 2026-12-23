@@ -564,7 +564,7 @@ select.field { appearance: none; -webkit-appearance: none; cursor: pointer;
   .product-card { padding: 12px; border-radius: 14px; }
   .modal-panel { padding-bottom: env(safe-area-inset-bottom); }
   .drawer-panel { max-width: 100%; padding-bottom: env(safe-area-inset-bottom); }
-  .profile-dropdown { width: min(260px, calc(100vw - 24px)); }
+  .profile-dropdown { position: fixed; left: auto; right: 16px; top: 64px; width: min(260px, calc(100vw - 32px)); }
 }
 
 /* ---------- Print (struk) ---------- */
