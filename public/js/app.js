@@ -211,22 +211,33 @@
   }
 
   /* ---------------- Layer (modal & drawer) ---------------- */
+  let pushedLayerCount = 0;
   function openLayer(id) {
     const el = document.getElementById(id);
     if (!el) return;
+    const wasOpen = el.classList.contains('is-open');
     el.classList.add('is-open');
     el.setAttribute('aria-hidden', 'false');
     updateScrollLock();
+    if (!wasOpen) {
+      try { window.history.pushState({ rsLayer: id }, ''); pushedLayerCount += 1; } catch (e) { /* abaikan */ }
+    }
     setTimeout(() => {
       const focusable = el.querySelector('[data-autofocus], .modal-panel button, .drawer-panel button, input, select, textarea');
       if (focusable) focusable.focus({ preventScroll: true });
     }, 60);
   }
-  function closeLayer(id) {
+  function closeLayer(id, fromPopstate) {
     const el = document.getElementById(id);
     if (!el || !el.classList.contains('is-open')) return;
     el.classList.remove('is-open');
     el.setAttribute('aria-hidden', 'true');
+    if (!fromPopstate && pushedLayerCount > 0) {
+      pushedLayerCount -= 1;
+      try {
+        if (window.history.state && window.history.state.rsLayer) window.history.back();
+      } catch (e) { /* abaikan */ }
+    }
     if (id === 'confirm-modal' && confirmResolver) { confirmResolver(false); confirmResolver = null; }
     if (id === 'product-modal') state.modal.productId = null;
     if (id === 'admin-product-modal') state.admin.editingId = null;
@@ -861,11 +872,17 @@
 
     const specs = Object.entries(p.specs);
     body.innerHTML = `
-      <button type="button" data-action="close-layer" class="icon-btn absolute right-3 top-3 z-10 shadow-sm" aria-label="Tutup detail"><i data-lucide="x" class="h-4 w-4"></i></button>
+      <div class="modal-sticky-bar">
+        <button type="button" data-action="close-layer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink" aria-label="Kembali">
+          <i data-lucide="arrow-left" class="h-4 w-4"></i> Kembali
+        </button>
+        <button type="button" data-action="close-layer" class="icon-btn h-9 w-9" aria-label="Tutup detail"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
+      <button type="button" data-action="close-layer" class="icon-btn absolute right-3 top-3 z-10 hidden shadow-sm md:inline-flex" aria-label="Tutup detail"><i data-lucide="x" class="h-4 w-4"></i></button>
       <div class="grid md:grid-cols-2">
         <div class="bg-surface p-4 sm:p-6">
           <div class="overflow-hidden rounded-2xl bg-white">
-            ${imgHTML(p, { cls: 'aspect-square w-full object-cover', eager: true })}
+            ${imgHTML(p, { cls: 'aspect-square w-full max-h-[300px] md:max-h-none object-cover', eager: true })}
           </div>
         </div>
         <div class="flex flex-col p-5 sm:p-8">
@@ -1999,6 +2016,16 @@
       requestAnimationFrame(() => { updateNav(); ticking = false; });
     }, { passive: true });
     window.addEventListener('resize', updateNav);
+
+    // Tombol Back HP menutup modal/drawer yang sedang terbuka
+    window.addEventListener('popstate', () => {
+      const order = ['confirm-modal', 'admin-product-modal', 'auth-modal', 'product-modal', 'cart-drawer'];
+      const open = order.find((id) => { const el = document.getElementById(id); return el && el.classList.contains('is-open'); });
+      if (open) {
+        if (pushedLayerCount > 0) pushedLayerCount -= 1;
+        closeLayer(open, true);
+      }
+    });
 
     // Sinkron antar tab browser (termasuk modal detail, keranjang per akun & ringkasan checkout)
     window.addEventListener('storage', (e) => {
