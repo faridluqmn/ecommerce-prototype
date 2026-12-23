@@ -8,7 +8,7 @@
 @endsection
 
 @section('content')
-  {{-- VIEW: MARKETPLACE (/toko) ala Kick Avenue --}}
+  {{-- VIEW: MARKETPLACE (/toko) --}}
   <main id="view-market" class="min-h-screen bg-white pb-20 pt-6 lg:pt-8">
     <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
 

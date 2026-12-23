@@ -1,4 +1,4 @@
-{{-- Navbar halaman /toko — gaya marketplace bersih ala Kick Avenue --}}
+{{-- Navbar halaman /toko — gaya marketplace bersih --}}
 <header id="navbar" class="market-header sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-md">
   <div class="mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-3 sm:gap-5 sm:px-6 lg:px-10">
     <a href="{{ route('home') }}" class="shrink-0 text-sm font-extrabold tracking-[0.22em] text-ink sm:text-base" aria-label="Ruang Seduh — kembali ke beranda">RUANG SEDUH</a>

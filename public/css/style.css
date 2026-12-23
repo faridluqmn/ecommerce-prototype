@@ -413,7 +413,7 @@ select.field { appearance: none; -webkit-appearance: none; cursor: pointer;
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
-/* ---------- Marketplace (/toko) ala Kick Avenue ---------- */
+/* ---------- Marketplace (/toko) ---------- */
 .market-search {
   align-items: center; gap: 10px; min-width: 0; height: 42px; padding: 0 16px;
   border-radius: 10px; background: var(--surface); border: 1px solid transparent;

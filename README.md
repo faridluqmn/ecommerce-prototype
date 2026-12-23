@@ -5,7 +5,7 @@
 🔗 **Live Demo (Vercel):** `https://ruang-seduh.vercel.app` *(placeholder — ganti setelah deploy)*
 
 - **`/` (Brand Profile):** Hero full-bleed, Filosofi Seduh, preview 4 produk + CTA ke `/toko`, Featured Switcher, Jaminan, Footer hitam.
-- **`/toko` (Marketplace ala Kick Avenue):** Header putih dengan search bar lebar, sub-nav kategori horizontal, promo carousel (`1/3`), grid 4×2 quick-filter cards, serta katalog lengkap **24 produk** (alat seduh & biji kopi Nusantara) dengan pengurutan abjad, Termurah, dan Termahal.
+- **`/toko` (Marketplace):** Header putih dengan search bar lebar, sub-nav kategori horizontal, promo carousel otomatis, grid 4×2 quick-filter cards (desktop), serta katalog lengkap **24 produk** (alat seduh & biji kopi Nusantara) dengan pengurutan abjad, Termurah, dan Termahal.
 
 ---
 
